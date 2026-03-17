@@ -210,11 +210,10 @@ with st.sidebar:
     st.title("🏀 MM Trading")
     st.divider()
 
-    api_key = st.text_input(
+    api_key = st.secrets.get("ODDS_API_KEY", "") or st.text_input(
         "Odds API key",
         type="password",
-        placeholder="Paste key from the-odds-api.com",
-        help="Free at the-odds-api.com · 500 requests/month",
+        placeholder="Already configured — leave blank",
     )
 
     auto_refresh = st.checkbox("Auto-refresh odds", value=False)
