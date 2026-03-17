@@ -356,8 +356,13 @@ with tab2:
                 st.code(f"{ck_team} — {sz} SLD at {ck_bid:.1f}")
             else:
                 bid_mkt, offer_mkt = make_market(fv, t["seed"])
-                st.info(f"**Pass** — Fair value ${fv:.2f} is inside the spread. "
-                        f"Your tighter market: ${bid_mkt:.1f} / ${offer_mkt:.1f}")
+                if fv < ck_bid:
+                    reason = f"Fair value ${fv:.2f} is below the bid — edge only {sell_edge:.1%}, below 10% threshold"
+                elif fv > ck_offer:
+                    reason = f"Fair value ${fv:.2f} is above the offer — edge only {buy_edge:.1%}, below 10% threshold"
+                else:
+                    reason = f"Fair value ${fv:.2f} sits between bid and offer"
+                st.info(f"**Pass** — {reason}. Your tighter market: ${bid_mkt:.1f} / ${offer_mkt:.1f}")
                 st.code(f"{ck_team} — {bid_mkt:.1f} bid / {offer_mkt:.1f} offered")
 
             st.caption(
