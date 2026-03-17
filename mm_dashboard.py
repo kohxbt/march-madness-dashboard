@@ -160,10 +160,9 @@ def kelly_size(fv, price, side):
 
 # ── Live odds fetch ───────────────────────────────────────────────────────────
 def fetch_live_odds(api_key):
-    url = "https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds"
+    url = "https://api.the-odds-api.com/v4/sports/basketball_ncaab_championship_winner/odds"
     params = {
         "apiKey":     api_key,
-        "regions":    "us",
         "markets":    "outrights",
         "bookmakers": "draftkings",
         "oddsFormat": "american",
@@ -189,7 +188,9 @@ def fetch_live_odds(api_key):
                     seed, conf = seed_map.get(name, (0, ""))
                     teams.append({"team": name, "seed": seed,
                                   "conf": conf, "odds": int(outcome["price"])})
-    return teams if teams else None, "No data returned"
+    if teams:
+        return teams, None
+    return None, "No data returned"
 
 def get_teams(api_key):
     if api_key:
@@ -257,7 +258,7 @@ with st.sidebar:
 # ── Auto-refresh logic ────────────────────────────────────────────────────────
 if auto_refresh and api_key:
     last = st.session_state.last_fetch
-    if last is None or (datetime.datetime.now() - last).seconds > refresh_mins * 60:
+    if last is None or (datetime.datetime.now() - last).total_seconds() > refresh_mins * 60:
         teams_raw, is_live = get_teams(api_key)
 
 # ── Compute ───────────────────────────────────────────────────────────────────
